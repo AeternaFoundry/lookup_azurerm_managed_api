@@ -4,11 +4,17 @@ Map of managed_api_lookup, attributes below
 Required:
     - location
     - name
+Optional:
+    - timeouts (block):
+        - read (optional)
 EOT
 
   type = map(object({
     location = string
     name     = string
+    timeouts = optional(object({
+      read = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
